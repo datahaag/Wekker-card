@@ -24,6 +24,17 @@ def test_interval_is_always_safely_bounded() -> None:
     assert RAMP.calculated_step_interval(0, 0, 100) == 2
 
 
+def test_snooze_ramp_interpolates_from_one_percent() -> None:
+    assert RAMP.interpolated_value(1, 30, 0) == 1
+    assert RAMP.interpolated_value(1, 30, 0.5) == 15.5
+    assert RAMP.interpolated_value(1, 30, 1) == 30
+
+
+def test_interpolation_clamps_out_of_range_fractions() -> None:
+    assert RAMP.interpolated_value(1, 70, -1) == 1
+    assert RAMP.interpolated_value(1, 70, 2) == 70
+
+
 if __name__ == "__main__":
     tests = [value for name, value in globals().copy().items() if name.startswith("test_")]
     for test in tests:

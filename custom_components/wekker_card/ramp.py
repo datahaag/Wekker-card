@@ -5,6 +5,12 @@ from __future__ import annotations
 from math import ceil
 
 
+def interpolated_value(start: float, end: float, fraction: float) -> float:
+    """Interpolate between two values while keeping the fraction in range."""
+    bounded_fraction = min(1.0, max(0.0, float(fraction)))
+    return float(start) + (float(end) - float(start)) * bounded_fraction
+
+
 def calculated_step_interval(
     ramp_minutes: float, start_volume: float, normal_volume: float
 ) -> float:

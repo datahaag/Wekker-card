@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.0.5
+
+- Na iedere snooze hervatten Sonos en een dimbare lamp op 1% en lopen ze in 30 seconden lineair op naar de ingestelde eindwaarden.
+- De snooze-opbouw wordt na een Home Assistant-herstart correct hervat.
+- Een gekozen schakelaar wordt bij de start van de snooze-opbouw ingeschakeld, omdat schakelaars geen helderheidsniveau ondersteunen.
+
 ## 2.0.4
 
 - STOP annuleert de volledige huidige wekcyclus, ook wanneer de ingestelde wektijd nog niet is bereikt.

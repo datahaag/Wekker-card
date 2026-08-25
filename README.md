@@ -41,7 +41,7 @@ type: custom:wekker-card
 
 ## Wekker bedienen
 
-Klik bovenaan op **SONOS SMART ALARM** om het weekschema in of uit te schakelen. De punt is rood wanneer de wekker uitstaat en groen wanneer hij actief is. **STOP** stopt de muziek en het licht van alleen de huidige cyclus; het weekschema blijft ingeschakeld. **SNOOZE** pauzeert de actieve cyclus gedurende de ingestelde snoozeduur.
+Klik bovenaan op **SONOS SMART ALARM** om het weekschema in of uit te schakelen. De punt is rood wanneer de wekker uitstaat en groen wanneer hij actief is. **STOP** stopt de muziek en het licht van alleen de huidige cyclus; het weekschema blijft ingeschakeld. **SNOOZE** pauzeert de actieve cyclus gedurende de ingestelde snoozeduur. Daarna beginnen volume en een dimbare lamp op 1% en lopen ze in 30 seconden lineair op naar de ingestelde eindwaarden.
 
 Open **INSTELLINGEN** om de Sonos-speler, favoriet of stream, tijden, volumes, lichtbron en helderheid te kiezen. Druk op **VERVERS** wanneer een nieuwe Sonos-speler, favoriet, lamp of schakelaar is toegevoegd.
 

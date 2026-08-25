@@ -23,10 +23,12 @@ from .const import (
     MEDIA_TYPE_OPTIONS,
     SEPARATOR,
     SPEAKER_NONE,
+    SNOOZE_RAMP_SECONDS,
+    SNOOZE_RAMP_START_PERCENT,
     STATUS_OPTIONS,
 )
 from .media import stop_targets
-from .ramp import calculated_step_interval
+from .ramp import calculated_step_interval, interpolated_value
 from .schedule import next_alarm_target
 
 _LOGGER = logging.getLogger(__name__)
@@ -254,6 +256,7 @@ class AlarmController:
         self.data["target"] = target
         self.data["start"] = start
         self.data["snooze_until"] = None
+        self.data["snooze_ramp"] = False
         self.data["status"] = "idle"
 
         async def start_alarm(_now) -> None:
@@ -302,12 +305,20 @@ class AlarmController:
                 fraction = self._ramp_fraction(now)
                 desired_volume = self._volume_for_fraction(fraction)
                 await self._set_volume(desired_volume)
-                await self._set_light(float(self.data["light_brightness"]) * fraction)
+                await self._set_light(self._light_for_fraction(fraction))
                 remaining = max(0.1, (target - now).total_seconds())
+                ramp_minutes = (
+                    SNOOZE_RAMP_SECONDS / 60
+                    if self.data.get("snooze_ramp")
+                    else self.data["ramp_minutes"]
+                )
+                start_volume = (
+                    SNOOZE_RAMP_START_PERCENT
+                    if self.data.get("snooze_ramp")
+                    else self.data["start_volume"]
+                )
                 interval = calculated_step_interval(
-                    self.data["ramp_minutes"],
-                    self.data["start_volume"],
-                    self.data["normal_volume"],
+                    ramp_minutes, start_volume, self.data["normal_volume"]
                 )
                 await asyncio.sleep(min(interval, remaining))
             if self.data["enabled"] and self.data["status"] == "ramping":
@@ -368,9 +379,25 @@ class AlarmController:
     def _schedule_snooze_end(self, snooze_until: datetime) -> None:
         async def end_snooze(_now) -> None:
             if self.data["enabled"] and self.data["status"] == "snoozed":
-                await self.async_ring()
+                await self.async_start_snooze_ramp()
 
         self._timer_cancels.append(async_track_point_in_time(self.hass, end_snooze, snooze_until))
+
+    async def async_start_snooze_ramp(self) -> None:
+        """Resume after snooze with a fixed 30-second ramp from one percent."""
+        if not self.data["enabled"] or self.data["status"] != "snoozed":
+            return
+
+        self._cancel_timers()
+        now = dt_util.now()
+        target = now + timedelta(seconds=SNOOZE_RAMP_SECONDS)
+        self.data["start"] = now
+        self.data["target"] = target
+        self.data["snooze_until"] = None
+        self.data["snooze_ramp"] = True
+        self._schedule_target_callback(target)
+        self._changed()
+        await self.async_start_ramp()
 
     async def async_stop(self, schedule_next: bool = True) -> None:
         """Stop the current cycle while optionally keeping the weekly schedule enabled."""
@@ -381,6 +408,7 @@ class AlarmController:
         self.data["target"] = None
         self.data["start"] = None
         self.data["snooze_until"] = None
+        self.data["snooze_ramp"] = False
         self._changed()
         await self._stop_media()
         await self._set_light(0)
@@ -446,9 +474,18 @@ class AlarmController:
         return min(1.0, max(0.0, (now - start).total_seconds() / duration))
 
     def _volume_for_fraction(self, fraction: float) -> float:
-        start = float(self.data["start_volume"]) / 100
+        start_percent = (
+            SNOOZE_RAMP_START_PERCENT
+            if self.data.get("snooze_ramp")
+            else float(self.data["start_volume"])
+        )
+        start = start_percent / 100
         normal = float(self.data["normal_volume"]) / 100
-        return start + (normal - start) * fraction
+        return interpolated_value(start, normal, fraction)
+
+    def _light_for_fraction(self, fraction: float) -> float:
+        start = SNOOZE_RAMP_START_PERCENT if self.data.get("snooze_ramp") else 0.0
+        return interpolated_value(start, float(self.data["light_brightness"]), fraction)
 
     def _current_volume_fraction(self) -> float:
         return self._volume_for_fraction(self._ramp_fraction())

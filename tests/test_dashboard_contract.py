@@ -22,6 +22,10 @@ def test_event_driven_controller() -> None:
     assert "async_track_time_interval" not in ALARM
     assert "async_schedule_next" in ALARM
     assert "async_snooze" in ALARM
+    assert "async_start_snooze_ramp" in ALARM
+    assert "SNOOZE_RAMP_SECONDS: Final = 30.0" in CONST
+    assert "SNOOZE_RAMP_START_PERCENT: Final = 1.0" in CONST
+    assert '"snooze_ramp": False' in CONST
     assert "async_stop" in ALARM
     assert '"media_pause", targets' in ALARM
     assert '"media_stop", targets' in ALARM
@@ -35,6 +39,10 @@ def test_event_driven_controller() -> None:
     assert "await self._stop_media()" in stop_body
     assert "await self._set_light(0)" in stop_body
     assert "calculated_step_interval(" in ALARM
+    snooze_end_body = ALARM.split("def _schedule_snooze_end", 1)[1].split("async def async_start_snooze_ramp", 1)[0]
+    assert "await self.async_start_snooze_ramp()" in snooze_end_body
+    assert 'self.data["snooze_ramp"] = True' in ALARM
+    assert "self._light_for_fraction(fraction)" in ALARM
 
 def test_sonos_and_light_discovery() -> None:
     assert 'entry.platform == "sonos"' in ALARM

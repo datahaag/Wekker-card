@@ -9,7 +9,10 @@ from homeassistant.const import Platform
 
 DOMAIN: Final = "wekker_card"
 NAME: Final = "Wekker-card"
-VERSION: Final = "2.0.4"
+VERSION: Final = "2.0.5"
+
+SNOOZE_RAMP_SECONDS: Final = 30.0
+SNOOZE_RAMP_START_PERCENT: Final = 1.0
 
 PLATFORMS: Final = (
     Platform.BUTTON,
@@ -44,6 +47,7 @@ DEFAULTS: Final = {
     "target": None,
     "start": None,
     "snooze_until": None,
+    "snooze_ramp": False,
 }
 
 STATUS_OPTIONS: Final = ("idle", "ramping", "ringing", "snoozed")

@@ -1,4 +1,4 @@
-const CARD_VERSION = "2.0.4";
+const CARD_VERSION = "2.0.5";
 
 class WekkerCard extends HTMLElement {
   static getStubConfig() {
@@ -231,7 +231,7 @@ class WekkerCard extends HTMLElement {
           ${this._number(c.light_brightness_entity, "Doelhelderheid op wektijd", "%")}
           <p class="field-hint">${selectedIsSwitch
             ? "SCHAKELAAR geselecteerd: deze ondersteunt geen dimniveau en wordt alleen AAN/UIT gestuurd."
-            : "LAMP geselecteerd: het licht begint op 0% en volgt dezelfde opbouw, snooze en stop als het geluid."}</p>
+            : "LAMP geselecteerd: bij de normale wekcyclus start het licht op 0%; na snooze loopt het in 30 seconden vanaf 1% naar de ingestelde sterkte."}</p>
         </div>
       </section>`;
   }
