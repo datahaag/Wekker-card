@@ -31,6 +31,7 @@ class WekkerCard extends HTMLElement {
   setConfig(config) {
     this._config = {
       name: "SONOS SMART ALARM",
+      style: this.localName === "wekker-card-modern" ? "modern" : "retro",
       enabled_entity: "switch.wekker_card_enabled",
       status_entity: "sensor.wekker_card_status",
       snooze_until_entity: "sensor.wekker_card_snooze_until",
@@ -63,6 +64,7 @@ class WekkerCard extends HTMLElement {
   }
 
   getCardSize() {
+    if (this._config?.style === "modern") return 6;
     return this._tab === "settings" ? 10 : 7;
   }
 
@@ -81,7 +83,7 @@ class WekkerCard extends HTMLElement {
   _updateLocalClock() {
     const now = new Date();
     const time = this.shadowRoot?.querySelector(".digital-time");
-    const date = this.shadowRoot?.querySelector(".display-topline > span:first-child");
+    const date = this.shadowRoot?.querySelector(".modern-date, .display-topline > span:first-child");
     if (time) {
       time.textContent = new Intl.DateTimeFormat("nl-NL", {
         hour: "2-digit",
@@ -284,10 +286,81 @@ class WekkerCard extends HTMLElement {
       </section>`;
   }
 
+  _timeInput(entityId, label) {
+    const value = this._state(entityId, "07:00:00").slice(0, 5);
+    return `
+      <label class="modern-time-field">
+        <span>${this._escape(label)}</span>
+        <input type="time" value="${this._escape(value)}" data-entity="${this._escape(entityId)}" data-domain="time" data-service="set_value" data-field="time">
+      </label>`;
+  }
+
+  _modern() {
+    const c = this._config;
+    const enabled = this._state(c.enabled_entity, "off") === "on";
+    const status = this._state(c.status_entity, "idle");
+    const speakerEntity = this._selectedEntity(c.speaker_select_entity, "media_player");
+    const volumeLevel = this._attribute(speakerEntity, "volume_level", null);
+    const volumeText = Number.isFinite(volumeLevel) ? `${Math.round(volumeLevel * 100)}%` : "—";
+    const favoriteState = this._state(c.favorite_select_entity, "");
+    const mediaUri = this._state(c.media_uri_entity, "Geen bron gekozen");
+    const sourceName = favoriteState && favoriteState.endsWith(` — ${mediaUri}`)
+      ? favoriteState.split(" — ")[0]
+      : mediaUri;
+    return `
+      <section class="modern-panel">
+        <div class="modern-clock">
+          <div class="modern-topline">
+            <span class="modern-date">${new Intl.DateTimeFormat("nl-NL").format(new Date())}</span>
+            <span class="modern-alarm-dot ${enabled ? "on" : ""}"></span>
+          </div>
+          <div class="digital-time">--:--:--</div>
+          <div class="next-alarm"><span>VOLGENDE WEKKER</span><strong>${this._escape(this._nextAlarmLabel())}</strong></div>
+        </div>
+
+        <div class="modern-times">
+          ${this._timeInput(c.weekday_time_entity, "MA–VR")}
+          ${this._timeInput(c.weekend_time_entity, "ZA–ZO")}
+        </div>
+
+        <div class="modern-meters">
+          <div class="modern-meter"><small>STATUS</small><strong>${this._escape(this._statusLabel(status))}</strong></div>
+          <div class="modern-meter"><small>VOLUME</small><strong>${this._escape(volumeText)}</strong></div>
+          <div class="modern-meter"><small>SNOOZE</small><strong class="snooze-value">--:--</strong></div>
+          <div class="modern-meter"><small>WEKBRON</small><strong class="modern-source">${this._escape(sourceName)}</strong></div>
+        </div>
+
+        <div class="modern-actions">
+          <button class="modern-snooze" data-action="snooze"><span>SNOOZE</span><small>nog ${this._escape(this._state(c.snooze_minutes_entity, "9"))} min</small></button>
+          <button class="modern-stop" data-action="stop"><span>STOP</span><small>muziek + licht</small></button>
+        </div>
+      </section>`;
+  }
+
   _render() {
     if (!this._config || !this._hass) return;
     const enabled = this._state(this._config.enabled_entity, "off") === "on";
     const missing = [this._config.enabled_entity, this._config.status_entity].filter((entity) => !this._hass.states[entity]);
+    if (this._config.style === "modern") {
+      this.shadowRoot.innerHTML = `
+        <style>${this._styles()}</style>
+        <ha-card>
+          <div class="modern-case">
+            <header class="modern-header">
+              <span class="modern-title">${this._escape(this._config.name)}</span>
+              <button class="modern-toggle ${enabled ? "on" : ""}" data-action="toggle-alarm" aria-pressed="${enabled}" title="Wekker ${enabled ? "uitschakelen" : "inschakelen"}">
+                <span class="modern-toggle-track"><span class="modern-toggle-thumb"></span></span>
+                <span>${enabled ? "AAN" : "UIT"}</span>
+              </button>
+            </header>
+            ${missing.length ? `<div class="warning">Ontbrekende entities: ${this._escape(missing.join(", "))}. Voeg Wekker-card eerst toe bij Instellingen → Apparaten & diensten.</div>` : ""}
+            ${this._modern()}
+            <footer class="modern-footer">GEBEURTENISGESTUURD • HOME ASSISTANT • SONOS</footer>
+          </div>
+        </ha-card>`;
+      this._updateLocalClock();
+      return;
+    }
     this.shadowRoot.innerHTML = `
       <style>${this._styles()}</style>
       <ha-card>
@@ -385,6 +458,48 @@ class WekkerCard extends HTMLElement {
       .refresh-button{width:100%;padding:9px;border:1px solid #675f50;border-radius:6px;background:#827866;color:#fff7e7;font-size:9px;font-weight:900;letter-spacing:.8px;cursor:pointer}
       .warning{margin:0 0 10px;padding:9px;border-radius:6px;background:#ffd9a8;color:#6b2e00;font-size:11px}.alarm-case footer{text-align:center;margin-top:13px;color:#8b867b;font-size:7px;letter-spacing:1.4px}
       @media (max-width:400px){.alarm-case{padding:14px 12px 12px}.digital-time{font-size:44px}.next-alarm{align-items:flex-start;flex-direction:column;gap:3px}.next-alarm strong{text-align:left}.schedule-times{justify-content:flex-start}.two-columns{grid-template-columns:1fr}.meter-row{grid-template-columns:repeat(2,1fr)}.meter strong{font-size:12px}}
+
+      .modern-case { --accent:#f5b942; --accent-soft:rgba(245,185,66,.16); padding:18px 18px 14px; border-radius:22px; color:#eef0f4; background:linear-gradient(160deg,#1d2129 0%,#14171e 60%,#101318 100%); border:1px solid #2a2f3a; box-shadow:0 14px 30px rgba(0,0,0,.45),inset 0 1px 0 #ffffff14; font-family:"Segoe UI",system-ui,-apple-system,sans-serif; }
+      .modern-header { display:flex; align-items:center; justify-content:space-between; margin-bottom:12px; }
+      .modern-title { font-size:12px; font-weight:800; letter-spacing:2px; color:#9aa3b2; text-transform:uppercase; }
+      .modern-toggle { display:flex; align-items:center; gap:8px; padding:5px 12px 5px 6px; border:1px solid #333a47; border-radius:999px; background:#1b1f27; color:#8b93a1; font-size:11px; font-weight:700; letter-spacing:1px; cursor:pointer; transition:all .2s; }
+      .modern-toggle:hover { border-color:#465062; color:#c6cdd8; }
+      .modern-toggle.on { background:var(--accent-soft); border-color:#f5b94266; color:var(--accent); }
+      .modern-toggle-track { width:30px; height:17px; border-radius:999px; background:#333a47; position:relative; transition:background .2s; box-shadow:inset 0 1px 3px #0008; }
+      .modern-toggle.on .modern-toggle-track { background:#f5b942; }
+      .modern-toggle-thumb { position:absolute; top:2px; left:2px; width:13px; height:13px; border-radius:50%; background:#cfd4dc; transition:transform .2s,background .2s; }
+      .modern-toggle.on .modern-toggle-thumb { transform:translateX(13px); background:#1d2129; }
+      .modern-panel { border-radius:16px; padding:16px 16px 14px; background:#0d1015; border:1px solid #232a35; box-shadow:inset 0 2px 12px #000a; }
+      .modern-clock { text-align:center; }
+      .modern-topline { display:flex; justify-content:space-between; align-items:center; margin-bottom:4px; }
+      .modern-date { font-size:12px; font-weight:600; letter-spacing:1.5px; color:#7d8794; text-transform:uppercase; }
+      .modern-alarm-dot { width:9px; height:9px; border-radius:50%; background:#3a414d; transition:all .3s; }
+      .modern-alarm-dot.on { background:#ff5f56; box-shadow:0 0 10px #ff5f56; }
+      .modern-case .digital-time { font-family:"SF Mono","Cascadia Code",ui-monospace,Consolas,monospace; font-size:clamp(44px,11vw,64px); font-weight:700; letter-spacing:-2px; color:#f4f6f9; text-shadow:0 0 24px rgba(245,185,66,.18); }
+      .modern-case .next-alarm { border-top:1px solid #232a35; color:#7d8794; font-family:inherit; letter-spacing:.5px; margin-top:8px; padding-top:10px; }
+      .modern-case .next-alarm strong { color:var(--accent); font-size:15px; font-weight:700; }
+      .modern-times { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:14px; }
+      .modern-time-field { display:flex; flex-direction:column; gap:5px; }
+      .modern-time-field span { font-size:10px; font-weight:700; letter-spacing:1.5px; color:#7d8794; }
+      .modern-time-field input { width:100%; border:1px solid #2c3441; border-radius:10px; padding:9px 10px; background:#151a22; color:#eef0f4; font:600 15px ui-monospace,monospace; color-scheme:dark; outline:none; transition:border-color .15s; }
+      .modern-time-field input:focus { border-color:var(--accent); }
+      .modern-meters { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin-top:14px; }
+      .modern-meter { min-width:0; padding:9px 4px; text-align:center; border-radius:10px; background:#151a22; border:1px solid #232a35; }
+      .modern-meter small { display:block; font-size:8px; font-weight:700; letter-spacing:1px; color:#5d6673; margin-bottom:4px; }
+      .modern-meter strong { display:block; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-size:13px; font-weight:700; color:#dfe4ec; font-family:ui-monospace,monospace; }
+      .modern-meter strong.snooze-value { color:var(--accent); }
+      .modern-source { font-size:10px !important; color:#9aa3b2 !important; }
+      .modern-actions { display:grid; grid-template-columns:1.5fr 1fr; gap:10px; margin-top:14px; }
+      .modern-actions button { min-height:58px; border:0; border-radius:12px; cursor:pointer; font-weight:800; letter-spacing:1px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px; transition:filter .15s,transform .08s; }
+      .modern-actions button:active { transform:scale(.97); }
+      .modern-actions button:hover { filter:brightness(1.12); }
+      .modern-actions span { font-size:15px; }
+      .modern-actions small { font-size:9px; opacity:.75; font-weight:600; }
+      .modern-snooze { color:#241a05; background:linear-gradient(135deg,#ffd97a,#f0a92e); box-shadow:0 6px 16px rgba(240,169,46,.3); }
+      .modern-stop { color:#fff; background:linear-gradient(135deg,#e5534b,#b02a24); box-shadow:0 6px 16px rgba(224,83,75,.3); }
+      .modern-case .warning { margin:12px 0 0; }
+      .modern-footer { text-align:center; margin-top:12px; font-size:8px; letter-spacing:1.5px; color:#4d5563; }
+      @media (max-width:400px){.modern-meters{grid-template-columns:repeat(2,1fr)}.modern-times{grid-template-columns:1fr}}
     `;
   }
 }
@@ -392,16 +507,30 @@ class WekkerCard extends HTMLElement {
 if (!customElements.get("wekker-card")) {
   customElements.define("wekker-card", WekkerCard);
 }
+if (!customElements.get("wekker-card-modern")) {
+  customElements.define("wekker-card-modern", WekkerCard);
+}
 
 window.customCards = window.customCards || [];
-if (!window.customCards.some((card) => card.type === "wekker-card")) {
-  window.customCards.push({
+for (const entry of [
+  {
     type: "wekker-card",
     name: "Wekker-card (Sonos retro)",
     preview: true,
     description: "Gebeurtenisgestuurde Sonos-wekker in een retro wekkerbehuizing.",
     documentationURL: "https://developers.home-assistant.io/docs/frontend/custom-ui/custom-card/",
-  });
+  },
+  {
+    type: "custom:wekker-card-modern",
+    name: "Wekker-card (Sonos modern)",
+    preview: true,
+    description: "Dezelfde Sonos-wekker in een design; wektijden direct in de kaart aanpasbaar.",
+    documentationURL: "https://developers.home-assistant.io/docs/frontend/custom-ui/custom-card/",
+  },
+]) {
+  if (!window.customCards.some((card) => card.type === entry.type)) {
+    window.customCards.push(entry);
+  }
 }
 
 console.info(`%c WEKKER-CARD %c v${CARD_VERSION} `, "background:#37352f;color:#e8dcc3;font-weight:bold", "background:#b33127;color:white");

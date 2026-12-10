@@ -1,12 +1,19 @@
-# Retro custom card
+# Custom cards
 
-`custom:wekker-card` wordt samen met de integratie geïnstalleerd en automatisch geladen. De kaart bevat een retro digitale klok, een grote AAN/UIT-schakelaar, statusmeters, SNOOZE, STOP en een apart instellingentabblad.
+`custom:wekker-card` wordt samen met de integratie geïnstalleerd en automatisch geladen. Er zijn twee ontwerpen:
 
-Plaats hem via de kaartkiezer als **Wekker-card (Sonos retro)** of handmatig:
+- **Wekker-card (Sonos retro)** (`custom:wekker-card`): retro digitale klok, een grote AAN/UIT-schakelaar, statusmeters, SNOOZE, STOP en een apart instellingentabblad.
+- **Wekker-card (Sonos modern)** (`custom:wekker-card-modern`): een strakke donkere kaart zonder tabbladen. De wektijden voor ma–vr en za–zo zijn direct in de kaart aan te passen; volume, geluidsbron en licht worden alleen getoond. Alle overige instellingen regel je via de retro kaart of de entities.
+
+Plaats hem via de kaartkiezer of handmatig:
 
 ```yaml
 type: custom:wekker-card
+# of
+type: custom:wekker-card-modern
 ```
+
+Je kunt het ontwerp ook per kaart forceren met `style: retro` of `style: modern`.
 
 De lichtlijst toont alle lampen als `LAMP · …` en alle schakelaars als `SCHAKELAAR · …`. Een lamp volgt de geleidelijke opbouw; een schakelaar wordt alleen aan/uit gestuurd.
 

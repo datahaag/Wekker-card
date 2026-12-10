@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Nieuwe kaart **Wekker-card (Sonos modern)**: een strakke donkere wekkerscherm-kaart zonder instellingentabblad. De wektijden voor ma–vr en za–zo zijn direct in de kaart aan te passen; alle overige instellingen blijven via de retro kaart of de entities regelbaar.
+- De bestaande retro kaart is ongewijzigd en blijft de standaard.
+
 ## 2.0.5
 
 - Na iedere snooze hervatten Sonos en een dimbare lamp op 1% en lopen ze in 30 seconden lineair op naar de ingestelde eindwaarden.

@@ -17,8 +17,12 @@ vm.createContext(context);
 vm.runInContext(source, context);
 
 assert(registry.has("wekker-card"));
-assert.equal(context.window.customCards.length, 1);
-assert.equal(context.window.customCards[0].type, "wekker-card");
+assert(registry.has("wekker-card-modern"));
+assert.equal(context.window.customCards.length, 2);
+assert.deepEqual(
+  context.window.customCards.map((card) => card.type).sort(),
+  ["custom:wekker-card-modern", "wekker-card"],
+);
 assert(source.includes('const CARD_VERSION = "2.0.5"'));
 assert(!source.includes("lovelace/resources/create"));
 assert(!source.includes("setInterval(() => register"));
