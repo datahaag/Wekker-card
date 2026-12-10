@@ -1,4 +1,4 @@
-const CARD_VERSION = "2.0.5";
+const CARD_VERSION = "2.1.0";
 
 class WekkerCard extends HTMLElement {
   static getStubConfig() {
