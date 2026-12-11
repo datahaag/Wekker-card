@@ -9,7 +9,7 @@ from homeassistant.const import Platform
 
 DOMAIN: Final = "wekker_card"
 NAME: Final = "Wekker-card"
-VERSION: Final = "2.1.0"
+VERSION: Final = "2.1.1"
 
 SNOOZE_RAMP_SECONDS: Final = 30.0
 SNOOZE_RAMP_START_PERCENT: Final = 1.0

@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.1.1
+
+- Herstel de registratie van beide kaartuitvoeringen in Home Assistant.
+- De moderne kaart gebruikt nu een eigen custom element klasse, zodat de JavaScript-registratie niet voortijdig stopt.
+- Installatie- en update-instructies bijgewerkt voor Home Assistant Marketplace 2026.11 en nieuwer.
+
 ## 2.1.0
 
 - Nieuwe kaart **Wekker-card (Sonos modern)**: een strakke donkere wekkerscherm-kaart zonder instellingentabblad. De wektijden voor ma–vr en za–zo zijn direct in de kaart aan te passen; alle overige instellingen blijven via de retro kaart of de entities regelbaar.

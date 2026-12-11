@@ -1,4 +1,4 @@
-const CARD_VERSION = "2.1.0";
+const CARD_VERSION = "2.1.1";
 
 class WekkerCard extends HTMLElement {
   static getStubConfig() {
@@ -507,8 +507,10 @@ class WekkerCard extends HTMLElement {
 if (!customElements.get("wekker-card")) {
   customElements.define("wekker-card", WekkerCard);
 }
+class WekkerCardModern extends WekkerCard {}
+
 if (!customElements.get("wekker-card-modern")) {
-  customElements.define("wekker-card-modern", WekkerCard);
+  customElements.define("wekker-card-modern", WekkerCardModern);
 }
 
 window.customCards = window.customCards || [];

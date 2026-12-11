@@ -2,7 +2,7 @@
 
 [![Validate](https://github.com/datahaag/Wekker-card/actions/workflows/validate.yml/badge.svg)](https://github.com/datahaag/Wekker-card/actions/workflows/validate.yml)
 
-Wekker-card is één HACS-integratie met een retro dashboardkaart, een gebeurtenisgestuurde Sonos-wekker en een optionele lichtwekker. Vanaf versie 2.0 zijn geen ZIP, Terminal-opdracht, package of wijzigingen in `configuration.yaml` meer nodig.
+Wekker-card is één Home Assistant Marketplace-integratie met een retro dashboardkaart, een moderne dashboardkaart, een gebeurtenisgestuurde Sonos-wekker en een optionele lichtwekker. Vanaf versie 2.0 zijn geen ZIP, Terminal-opdracht, package of wijzigingen in `configuration.yaml` meer nodig.
 
 ![Wekker-card bevat een retro digitale wekker met een apart instellingentabblad](https://raw.githubusercontent.com/datahaag/Wekker-card/main/docs/wekker-card-preview.svg)
 
@@ -19,15 +19,16 @@ Wekker-card is één HACS-integratie met een retro dashboardkaart, een gebeurten
 - persistente instellingen die na een herstart worden hersteld;
 - kaart en backend samen onder `custom_components/wekker_card`.
 
-## Installeren: één geheel via HACS
+## Installeren: één geheel via Marketplace
 
-1. Open **HACS** in Home Assistant.
-2. Open rechtsboven **⋮ → Aangepaste repositories**.
-3. Voeg `https://github.com/datahaag/Wekker-card` toe als type **Integratie**.
-4. Open **Wekker-card** en kies **Downloaden**.
-5. Herstart Home Assistant.
-6. Open **Instellingen → Apparaten & diensten → Integratie toevoegen**.
-7. Zoek **Wekker-card** en kies **Toevoegen**.
+1. Open **Instellingen → Marketplace**.
+2. Zoek **Wekker-card**. Als je hem niet in de catalogus vindt, kies **Toevoegen via link** en voeg `https://github.com/datahaag/Wekker-card` toe.
+3. Open Wekker-card en installeer de integratie.
+4. Herstart Home Assistant als daarom wordt gevraagd.
+5. Open **Instellingen → Apparaten & diensten → Integratie toevoegen**.
+6. Zoek **Wekker-card** en kies **Toevoegen**.
+
+Op Home Assistant-versies ouder dan 2026.11 verloopt de installatie via HACS.
 
 De integratie registreert de frontendkaart zelf. Er hoeft geen dashboardbron te worden aangemaakt.
 
@@ -49,9 +50,9 @@ Open **INSTELLINGEN** om de Sonos-speler, favoriet of stream, tijden, volumes, l
 
 De wekker kan vanuit iedere aparte Home Assistant-automatisering worden bediend. Gebruik `switch.wekker_card_enabled` voor aan/uit en druk vanuit een automatisering op `button.wekker_card_snooze` of `button.wekker_card_stop`. Volledige voorbeelden staan in [docs/automations.md](docs/automations.md).
 
-## Bijwerken via HACS
+## Bijwerken via Marketplace
 
-Nieuwe releases verschijnen in HACS als update. Open **HACS → Wekker-card → Bijwerken** en herstart daarna Home Assistant. De integratie gebruikt bij iedere versie een nieuwe frontend-URL, zodat de bijgewerkte kaart niet door een oude browsercache wordt vervangen.
+Nieuwe releases verschijnen als update in Marketplace. Open **Instellingen → Marketplace → Wekker-card → Bijwerken** en herstart Home Assistant als daarom wordt gevraagd. De integratie gebruikt bij iedere versie een nieuwe frontend-URL, zodat de bijgewerkte kaart niet door een oude browsercache wordt vervangen.
 
 ## Migratie vanaf 1.x
 

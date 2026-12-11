@@ -23,7 +23,7 @@ assert.deepEqual(
   context.window.customCards.map((card) => card.type).sort(),
   ["custom:wekker-card-modern", "wekker-card"],
 );
-assert(source.includes('const CARD_VERSION = "2.1.0"'));
+assert(source.includes('const CARD_VERSION = "2.1.1"'));
 assert(!source.includes("lovelace/resources/create"));
 assert(!source.includes("setInterval(() => register"));
 console.log("OK: frontend wordt één keer door de integratie geregistreerd");
