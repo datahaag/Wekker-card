@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="700" viewBox="0 0 960 700" role="img" aria-labelledby="title description">
+  <title id="title">Voorbeeld van Wekker-card modern</title>
+  <desc id="description">Donkere moderne wekkerkaart met tijd, week- en weekendwektijden, status en snooze- en stopknoppen.</desc>
+  <defs>
+    <linearGradient id="case" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1d2129"/>
+      <stop offset="1" stop-color="#101318"/>
+    </linearGradient>
+    <linearGradient id="snooze" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffd97a"/>
+      <stop offset="1" stop-color="#f0a92e"/>
+    </linearGradient>
+    <linearGradient id="stop" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e5534b"/>
+      <stop offset="1" stop-color="#b02a24"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="960" height="700" rx="34" fill="#090b0f"/>
+  <rect x="85" y="35" width="790" height="630" rx="30" fill="url(#case)" stroke="#2a2f3a" stroke-width="2"/>
+
+  <text x="125" y="91" fill="#9aa3b2" font-family="Arial, sans-serif" font-size="19" font-weight="700" letter-spacing="3">SONOS SMART ALARM</text>
+  <rect x="704" y="60" width="125" height="42" rx="21" fill="#322a1b" stroke="#73551f"/>
+  <rect x="718" y="73" width="32" height="16" rx="8" fill="#f5b942"/>
+  <circle cx="741" cy="81" r="6" fill="#1d2129"/>
+  <text x="766" y="86" fill="#f5b942" font-family="Arial, sans-serif" font-size="13" font-weight="700" letter-spacing="1">AAN</text>
+
+  <rect x="115" y="125" width="730" height="492" rx="22" fill="#0d1015" stroke="#232a35" stroke-width="2"/>
+  <text x="153" y="170" fill="#7d8794" font-family="Arial, sans-serif" font-size="15" font-weight="600" letter-spacing="2">MAANDAG 7 DECEMBER</text>
+  <circle cx="807" cy="163" r="7" fill="#ff5f56"/>
+
+  <text x="480" y="272" text-anchor="middle" fill="#f4f6f9" font-family="Consolas, monospace" font-size="91" font-weight="700" letter-spacing="-3">06:45:12</text>
+  <line x1="150" y1="298" x2="810" y2="298" stroke="#232a35" stroke-width="2"/>
+  <text x="480" y="330" text-anchor="middle" fill="#7d8794" font-family="Arial, sans-serif" font-size="13" font-weight="700" letter-spacing="2">VOLGENDE WEKKER</text>
+  <text x="480" y="361" text-anchor="middle" fill="#f5b942" font-family="Arial, sans-serif" font-size="22" font-weight="700">maandag 07:00</text>
+
+  <rect x="150" y="388" width="315" height="74" rx="12" fill="#151a22" stroke="#2c3441"/>
+  <rect x="495" y="388" width="315" height="74" rx="12" fill="#151a22" stroke="#2c3441"/>
+  <text x="174" y="415" fill="#7d8794" font-family="Arial, sans-serif" font-size="12" font-weight="700" letter-spacing="2">MA–VR</text>
+  <text x="174" y="446" fill="#eef0f4" font-family="Consolas, monospace" font-size="24" font-weight="700">07:00</text>
+  <text x="519" y="415" fill="#7d8794" font-family="Arial, sans-serif" font-size="12" font-weight="700" letter-spacing="2">ZA–ZO</text>
+  <text x="519" y="446" fill="#eef0f4" font-family="Consolas, monospace" font-size="24" font-weight="700">09:00</text>
+
+  <g font-family="Arial, sans-serif" text-anchor="middle">
+    <rect x="150" y="480" width="150" height="62" rx="11" fill="#151a22" stroke="#232a35"/>
+    <rect x="316" y="480" width="150" height="62" rx="11" fill="#151a22" stroke="#232a35"/>
+    <rect x="482" y="480" width="150" height="62" rx="11" fill="#151a22" stroke="#232a35"/>
+    <rect x="648" y="480" width="162" height="62" rx="11" fill="#151a22" stroke="#232a35"/>
+    <text x="225" y="503" fill="#687381" font-size="10" font-weight="700" letter-spacing="1.5">STATUS</text>
+    <text x="225" y="528" fill="#dfe4ec" font-family="Consolas, monospace" font-size="16" font-weight="700">GEREED</text>
+    <text x="391" y="503" fill="#687381" font-size="10" font-weight="700" letter-spacing="1.5">VOLUME</text>
+    <text x="391" y="528" fill="#dfe4ec" font-family="Consolas, monospace" font-size="16" font-weight="700">—</text>
+    <text x="557" y="503" fill="#687381" font-size="10" font-weight="700" letter-spacing="1.5">SNOOZE</text>
+    <text x="557" y="528" fill="#f5b942" font-family="Consolas, monospace" font-size="16" font-weight="700">--:--</text>
+    <text x="729" y="503" fill="#687381" font-size="10" font-weight="700" letter-spacing="1.5">WEKBRON</text>
+    <text x="729" y="528" fill="#9aa3b2" font-family="Consolas, monospace" font-size="12" font-weight="700">Radio 538</text>
+  </g>
+
+  <rect x="150" y="562" width="395" height="43" rx="12" fill="url(#snooze)"/>
+  <rect x="560" y="562" width="250" height="43" rx="12" fill="url(#stop)"/>
+  <text x="347" y="590" text-anchor="middle" fill="#241a05" font-family="Arial, sans-serif" font-size="16" font-weight="800" letter-spacing="1.5">SNOOZE  •  9 MIN</text>
+  <text x="685" y="590" text-anchor="middle" fill="#fff" font-family="Arial, sans-serif" font-size="16" font-weight="800" letter-spacing="1.5">STOP</text>
+  <text x="480" y="641" text-anchor="middle" fill="#596270" font-family="Arial, sans-serif" font-size="10" letter-spacing="2">MODERNE KAART • MINDER INSTELLINGEN IN BEELD</text>
+</svg>

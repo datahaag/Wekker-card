@@ -4,7 +4,13 @@
 
 Wekker-card is één Home Assistant Marketplace-integratie met een retro dashboardkaart, een moderne dashboardkaart, een gebeurtenisgestuurde Sonos-wekker en een optionele lichtwekker. Vanaf versie 2.0 zijn geen ZIP, Terminal-opdracht, package of wijzigingen in `configuration.yaml` meer nodig.
 
-![Wekker-card bevat een retro digitale wekker met een apart instellingentabblad](https://raw.githubusercontent.com/datahaag/Wekker-card/main/docs/wekker-card-preview.svg)
+### Retro-uitvoering
+
+![Voorbeeld van Wekker-card retro met apart instellingentabblad](https://raw.githubusercontent.com/datahaag/Wekker-card/main/docs/wekker-card-preview.svg)
+
+### Moderne uitvoering
+
+![Voorbeeld van Wekker-card modern met minder instellingen op het hoofdscherm](https://raw.githubusercontent.com/datahaag/Wekker-card/main/docs/wekker-card-modern-preview.svg)
 
 ## Functies
 
@@ -34,10 +40,14 @@ De integratie registreert de frontendkaart zelf. Er hoeft geen dashboardbron te 
 
 ## Kaart toevoegen
 
-Open een dashboard, kies **Dashboard bewerken → Kaart toevoegen** en selecteer **Wekker-card (Sonos retro)**. Handmatig kan ook:
+Na het installeren van de integratie open je een dashboard en kies je **Dashboard bewerken → Kaart toevoegen**. Kies **Wekker-card (Sonos retro)** voor de klassieke kaart met instellingentabblad, of **Wekker-card (Sonos modern)** voor de compacte kaart. Beide kaarten bedienen dezelfde wekker; je kunt dus ook beide ontwerpen op je dashboards gebruiken.
+
+Handmatig toevoegen kan met een van deze kaarttypen:
 
 ```yaml
 type: custom:wekker-card
+# of
+type: custom:wekker-card-modern
 ```
 
 ## Wekker bedienen

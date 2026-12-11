@@ -5,6 +5,7 @@
 - Herstel de registratie van beide kaartuitvoeringen in Home Assistant.
 - De moderne kaart gebruikt nu een eigen custom element klasse, zodat de JavaScript-registratie niet voortijdig stopt.
 - Installatie- en update-instructies bijgewerkt voor Home Assistant Marketplace 2026.11 en nieuwer.
+- Voorbeeldafbeeldingen en kaartkeuze toegevoegd aan de projectbeschrijving.
 
 ## 2.1.0
 
