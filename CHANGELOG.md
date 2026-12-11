@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.1.3
+
+- Herstel de registratie van beide kaarten op Home Assistant 2026.8 en nieuwer, waar de frontend de custom-elementregistry na het laden kan vervangen.
+- Corrigeer de moderne kaartregistratie in de kaartkiezer.
+
 ## 2.1.2
 
 - Moderne kaart vernieuwd met een lichte aluminiumbehuizing en zwartglazen klokdisplay.

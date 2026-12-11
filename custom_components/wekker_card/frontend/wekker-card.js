@@ -1,4 +1,4 @@
-const CARD_VERSION = "2.1.2";
+const CARD_VERSION = "2.1.3";
 
 class WekkerCard extends HTMLElement {
   static getStubConfig() {
@@ -496,6 +496,31 @@ if (!customElements.get("wekker-card-modern")) {
   customElements.define("wekker-card-modern", WekkerCardModern);
 }
 
+// Home Assistant 2026.8+ can replace its custom element registry after an
+// integration module loads. Re-register once the HA element is ready, and
+// keep a short fallback for frontends where that signal arrives late.
+const wekkerCardDefinitions = [
+  ["wekker-card", WekkerCard],
+  ["wekker-card-modern", WekkerCardModern],
+];
+const restoreWekkerCardDefinitions = () => {
+  for (const [name, constructor] of wekkerCardDefinitions) {
+    if (!customElements.get(name)) {
+      try {
+        customElements.define(name, constructor);
+      } catch (error) {
+        if (!customElements.get(name)) console.warn(`Wekker-card: registratie van ${name} is mislukt`, error);
+      }
+    }
+  }
+};
+if (typeof customElements.whenDefined === "function") {
+  customElements.whenDefined("home-assistant").then(restoreWekkerCardDefinitions);
+}
+if (typeof window.setTimeout === "function") {
+  window.setTimeout(restoreWekkerCardDefinitions, 1000);
+}
+
 window.customCards = window.customCards || [];
 for (const entry of [
   {
@@ -506,7 +531,7 @@ for (const entry of [
     documentationURL: "https://developers.home-assistant.io/docs/frontend/custom-ui/custom-card/",
   },
   {
-    type: "custom:wekker-card-modern",
+    type: "wekker-card-modern",
     name: "Wekker-card (Sonos modern)",
     preview: true,
     description: "Compacte aluminiumkleurige wekkerkaart met zwartglazen display en kleine statusregel.",
