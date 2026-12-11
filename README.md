@@ -4,6 +4,12 @@
 
 Wekker-card is één Home Assistant Marketplace-integratie met een retro dashboardkaart, een moderne dashboardkaart, een gebeurtenisgestuurde Sonos-wekker en een optionele lichtwekker. Vanaf versie 2.0 zijn geen ZIP, Terminal-opdracht, package of wijzigingen in `configuration.yaml` meer nodig.
 
+### App-icoon
+
+![Wekker-card app-icoon](custom_components/wekker_card/brand/icon-pack/wekker-card-icon-256.png)
+
+Het [iconpakket](custom_components/wekker_card/brand/icon-pack/) bevat PNG-versies van 80, 256, 512 en 1024 pixels en twee originelen. Het 256-pixel icoon is ook ingesteld als `brand/icon.png`.
+
 ### Retro-uitvoering
 
 ![Voorbeeld van Wekker-card retro met apart instellingentabblad](https://raw.githubusercontent.com/datahaag/Wekker-card/main/docs/wekker-card-preview.svg)
