@@ -3,9 +3,9 @@
 `custom:wekker-card` wordt samen met de integratie geïnstalleerd en automatisch geladen. Er zijn twee ontwerpen:
 
 - **Wekker-card (Sonos retro)** (`custom:wekker-card`): retro digitale klok, een grote AAN/UIT-schakelaar, statusmeters, SNOOZE, STOP en een apart instellingentabblad.
-- **Wekker-card (Sonos modern)** (`custom:wekker-card-modern`): een strakke donkere kaart zonder tabbladen. De wektijden voor ma–vr en za–zo zijn direct in de kaart aan te passen; volume, geluidsbron en licht worden alleen getoond. Alle overige instellingen regel je via de retro kaart of de entities.
+- **Wekker-card (Sonos modern)** (`custom:wekker-card-modern`): een compacte aluminiumkleurige kaart met een zwartglazen klokdisplay, zonder instellingsblokken. Statusinformatie staat op één kleine regel; alle instellingen regel je via de retro kaart of de Home Assistant-entiteiten.
 
-Beide uitvoeringen worden in de kaartkiezer aangeboden. Als de moderne kaart eerder niet beschikbaar was, werk dan bij naar versie 2.1.1 of hoger en laad Home Assistant daarna volledig opnieuw.
+Beide uitvoeringen worden in de kaartkiezer aangeboden. De moderne kaart is beschikbaar vanaf versie 2.1.1. Na een update laad Home Assistant en de browser volledig opnieuw.
 
 Plaats hem via de kaartkiezer of handmatig:
 

@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.1.2
+
+- Moderne kaart vernieuwd met een lichte aluminiumbehuizing en zwartglazen klokdisplay.
+- Wektijdenblokken en onderste voettekst verwijderd; statusinformatie staat compact inline.
+- SNOOZE- en STOP-knoppen krijgen een zilverkleurige afwerking met contrasterende accenten.
+
 ## 2.1.1
 
 - Herstel de registratie van beide kaartuitvoeringen in Home Assistant.

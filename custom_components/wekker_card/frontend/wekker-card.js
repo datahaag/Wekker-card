@@ -1,4 +1,4 @@
-const CARD_VERSION = "2.1.1";
+const CARD_VERSION = "2.1.2";
 
 class WekkerCard extends HTMLElement {
   static getStubConfig() {
@@ -286,15 +286,6 @@ class WekkerCard extends HTMLElement {
       </section>`;
   }
 
-  _timeInput(entityId, label) {
-    const value = this._state(entityId, "07:00:00").slice(0, 5);
-    return `
-      <label class="modern-time-field">
-        <span>${this._escape(label)}</span>
-        <input type="time" value="${this._escape(value)}" data-entity="${this._escape(entityId)}" data-domain="time" data-service="set_value" data-field="time">
-      </label>`;
-  }
-
   _modern() {
     const c = this._config;
     const enabled = this._state(c.enabled_entity, "off") === "on";
@@ -318,16 +309,11 @@ class WekkerCard extends HTMLElement {
           <div class="next-alarm"><span>VOLGENDE WEKKER</span><strong>${this._escape(this._nextAlarmLabel())}</strong></div>
         </div>
 
-        <div class="modern-times">
-          ${this._timeInput(c.weekday_time_entity, "MA–VR")}
-          ${this._timeInput(c.weekend_time_entity, "ZA–ZO")}
-        </div>
-
         <div class="modern-meters">
-          <div class="modern-meter"><small>STATUS</small><strong>${this._escape(this._statusLabel(status))}</strong></div>
-          <div class="modern-meter"><small>VOLUME</small><strong>${this._escape(volumeText)}</strong></div>
-          <div class="modern-meter"><small>SNOOZE</small><strong class="snooze-value">--:--</strong></div>
-          <div class="modern-meter"><small>WEKBRON</small><strong class="modern-source">${this._escape(sourceName)}</strong></div>
+          <span class="modern-meter"><small>STATUS:</small><strong>${this._escape(this._statusLabel(status))}</strong></span>
+          <span class="modern-meter"><small>VOLUME:</small><strong>${this._escape(volumeText)}</strong></span>
+          <span class="modern-meter"><small>SNOOZE:</small><strong class="snooze-value">--:--</strong></span>
+          <span class="modern-meter"><small>WEKBRON:</small><strong class="modern-source">${this._escape(sourceName)}</strong></span>
         </div>
 
         <div class="modern-actions">
@@ -347,7 +333,7 @@ class WekkerCard extends HTMLElement {
         <ha-card>
           <div class="modern-case">
             <header class="modern-header">
-              <span class="modern-title">${this._escape(this._config.name)}</span>
+              <span class="modern-title">${this._escape(this._config.name.replace(/^SONOS\s+/i, "") || "SMART ALARM")}</span>
               <button class="modern-toggle ${enabled ? "on" : ""}" data-action="toggle-alarm" aria-pressed="${enabled}" title="Wekker ${enabled ? "uitschakelen" : "inschakelen"}">
                 <span class="modern-toggle-track"><span class="modern-toggle-thumb"></span></span>
                 <span>${enabled ? "AAN" : "UIT"}</span>
@@ -355,7 +341,6 @@ class WekkerCard extends HTMLElement {
             </header>
             ${missing.length ? `<div class="warning">Ontbrekende entities: ${this._escape(missing.join(", "))}. Voeg Wekker-card eerst toe bij Instellingen → Apparaten & diensten.</div>` : ""}
             ${this._modern()}
-            <footer class="modern-footer">GEBEURTENISGESTUURD • HOME ASSISTANT • SONOS</footer>
           </div>
         </ha-card>`;
       this._updateLocalClock();
@@ -459,47 +444,45 @@ class WekkerCard extends HTMLElement {
       .warning{margin:0 0 10px;padding:9px;border-radius:6px;background:#ffd9a8;color:#6b2e00;font-size:11px}.alarm-case footer{text-align:center;margin-top:13px;color:#8b867b;font-size:7px;letter-spacing:1.4px}
       @media (max-width:400px){.alarm-case{padding:14px 12px 12px}.digital-time{font-size:44px}.next-alarm{align-items:flex-start;flex-direction:column;gap:3px}.next-alarm strong{text-align:left}.schedule-times{justify-content:flex-start}.two-columns{grid-template-columns:1fr}.meter-row{grid-template-columns:repeat(2,1fr)}.meter strong{font-size:12px}}
 
-      .modern-case { --accent:#f5b942; --accent-soft:rgba(245,185,66,.16); padding:18px 18px 14px; border-radius:22px; color:#eef0f4; background:linear-gradient(160deg,#1d2129 0%,#14171e 60%,#101318 100%); border:1px solid #2a2f3a; box-shadow:0 14px 30px rgba(0,0,0,.45),inset 0 1px 0 #ffffff14; font-family:"Segoe UI",system-ui,-apple-system,sans-serif; }
-      .modern-header { display:flex; align-items:center; justify-content:space-between; margin-bottom:12px; }
-      .modern-title { font-size:12px; font-weight:800; letter-spacing:2px; color:#9aa3b2; text-transform:uppercase; }
-      .modern-toggle { display:flex; align-items:center; gap:8px; padding:5px 12px 5px 6px; border:1px solid #333a47; border-radius:999px; background:#1b1f27; color:#8b93a1; font-size:11px; font-weight:700; letter-spacing:1px; cursor:pointer; transition:all .2s; }
-      .modern-toggle:hover { border-color:#465062; color:#c6cdd8; }
-      .modern-toggle.on { background:var(--accent-soft); border-color:#f5b94266; color:var(--accent); }
-      .modern-toggle-track { width:30px; height:17px; border-radius:999px; background:#333a47; position:relative; transition:background .2s; box-shadow:inset 0 1px 3px #0008; }
-      .modern-toggle.on .modern-toggle-track { background:#f5b942; }
-      .modern-toggle-thumb { position:absolute; top:2px; left:2px; width:13px; height:13px; border-radius:50%; background:#cfd4dc; transition:transform .2s,background .2s; }
-      .modern-toggle.on .modern-toggle-thumb { transform:translateX(13px); background:#1d2129; }
-      .modern-panel { border-radius:16px; padding:16px 16px 14px; background:#0d1015; border:1px solid #232a35; box-shadow:inset 0 2px 12px #000a; }
-      .modern-clock { text-align:center; }
+      .modern-case { padding:16px; border:1px solid #f7f8f8; border-radius:22px; color:#273038; background:repeating-linear-gradient(176deg,#ffffff10 0 1px,#64717a08 1px 3px),linear-gradient(145deg,#f3f5f6 0%,#cbd1d4 43%,#e8ebec 72%,#bac1c5 100%); box-shadow:0 14px 28px #10182033,inset 0 1px 1px #ffffffcc,inset 0 -2px 3px #77818844; font-family:"Segoe UI",system-ui,-apple-system,sans-serif; }
+      .modern-header { display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:12px; margin:0 2px 12px; }
+      .modern-title { grid-column:2; color:#47535a; font-size:13px; font-weight:700; letter-spacing:1.8px; text-align:center; text-transform:uppercase; }
+      .modern-toggle { grid-column:3; justify-self:end; display:flex; align-items:center; gap:7px; padding:5px 10px 5px 6px; border:1px solid #aeb7bb; border-radius:999px; color:#4a565d; background:linear-gradient(#f6f7f7,#cbd1d4); box-shadow:0 2px 3px #68747b33,inset 0 1px #ffffff; font-size:11px; font-weight:700; letter-spacing:.8px; cursor:pointer; transition:all .2s; }
+      .modern-toggle:hover { border-color:#879399; }
+      .modern-toggle.on { color:#4a565d; }
+      .modern-toggle-track { position:relative; width:28px; height:16px; border-radius:10px; background:#838e94; box-shadow:inset 0 1px 2px #3d464a66; transition:background .2s; }
+      .modern-toggle.on .modern-toggle-track { background:#ae7a3a; }
+      .modern-toggle-thumb { position:absolute; top:2px; left:2px; width:12px; height:12px; border-radius:50%; background:#f4f6f6; transition:left .2s; }
+      .modern-toggle.on .modern-toggle-thumb { left:14px; }
+      .modern-panel { padding:0; border:0; border-radius:0; background:transparent; box-shadow:none; }
+      .modern-clock { position:relative; overflow:hidden; padding:14px 16px 12px; border:1px solid #626d72; border-radius:15px; color:#eef2f3; background:linear-gradient(150deg,#252b2e 0%,#050708 38%,#111619 100%); box-shadow:inset 0 2px 10px #000,inset 0 0 2px #ffffff66,0 1px #ffffff8c,0 4px 10px #28313744; text-align:center; }
+      .modern-clock:before { position:absolute; inset:0; border-radius:inherit; background:linear-gradient(118deg,#ffffff24 0%,#ffffff0a 14%,transparent 34%,transparent 70%,#ffffff0c 100%); content:""; pointer-events:none; }
+      .modern-clock > * { position:relative; z-index:1; }
       .modern-topline { display:flex; justify-content:space-between; align-items:center; margin-bottom:4px; }
-      .modern-date { font-size:12px; font-weight:600; letter-spacing:1.5px; color:#7d8794; text-transform:uppercase; }
-      .modern-alarm-dot { width:9px; height:9px; border-radius:50%; background:#3a414d; transition:all .3s; }
-      .modern-alarm-dot.on { background:#ff5f56; box-shadow:0 0 10px #ff5f56; }
-      .modern-case .digital-time { font-family:"SF Mono","Cascadia Code",ui-monospace,Consolas,monospace; font-size:clamp(44px,11vw,64px); font-weight:700; letter-spacing:-2px; color:#f4f6f9; text-shadow:0 0 24px rgba(245,185,66,.18); }
-      .modern-case .next-alarm { border-top:1px solid #232a35; color:#7d8794; font-family:inherit; letter-spacing:.5px; margin-top:8px; padding-top:10px; }
-      .modern-case .next-alarm strong { color:var(--accent); font-size:15px; font-weight:700; }
-      .modern-times { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:14px; }
-      .modern-time-field { display:flex; flex-direction:column; gap:5px; }
-      .modern-time-field span { font-size:10px; font-weight:700; letter-spacing:1.5px; color:#7d8794; }
-      .modern-time-field input { width:100%; border:1px solid #2c3441; border-radius:10px; padding:9px 10px; background:#151a22; color:#eef0f4; font:600 15px ui-monospace,monospace; color-scheme:dark; outline:none; transition:border-color .15s; }
-      .modern-time-field input:focus { border-color:var(--accent); }
-      .modern-meters { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin-top:14px; }
-      .modern-meter { min-width:0; padding:9px 4px; text-align:center; border-radius:10px; background:#151a22; border:1px solid #232a35; }
-      .modern-meter small { display:block; font-size:8px; font-weight:700; letter-spacing:1px; color:#5d6673; margin-bottom:4px; }
-      .modern-meter strong { display:block; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-size:13px; font-weight:700; color:#dfe4ec; font-family:ui-monospace,monospace; }
-      .modern-meter strong.snooze-value { color:var(--accent); }
-      .modern-source { font-size:10px !important; color:#9aa3b2 !important; }
-      .modern-actions { display:grid; grid-template-columns:1.5fr 1fr; gap:10px; margin-top:14px; }
-      .modern-actions button { min-height:58px; border:0; border-radius:12px; cursor:pointer; font-weight:800; letter-spacing:1px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px; transition:filter .15s,transform .08s; }
-      .modern-actions button:active { transform:scale(.97); }
-      .modern-actions button:hover { filter:brightness(1.12); }
-      .modern-actions span { font-size:15px; }
-      .modern-actions small { font-size:9px; opacity:.75; font-weight:600; }
-      .modern-snooze { color:#241a05; background:linear-gradient(135deg,#ffd97a,#f0a92e); box-shadow:0 6px 16px rgba(240,169,46,.3); }
-      .modern-stop { color:#fff; background:linear-gradient(135deg,#e5534b,#b02a24); box-shadow:0 6px 16px rgba(224,83,75,.3); }
+      .modern-date { color:#c8d0d2; font-size:11px; font-weight:600; letter-spacing:1px; text-transform:uppercase; }
+      .modern-alarm-dot { width:8px; height:8px; border-radius:50%; background:#606b70; transition:all .3s; }
+      .modern-alarm-dot.on { background:#d65b50; box-shadow:0 0 7px #d65b5080; }
+      .modern-case .digital-time { color:#f6f7f7; font-family:"Cascadia Code",Consolas,ui-monospace,monospace; font-size:clamp(42px,11vw,58px); font-weight:600; letter-spacing:-2px; line-height:1.12; text-shadow:0 0 18px #d4dfe344,0 1px 2px #ffffff22; font-variant-numeric:tabular-nums; }
+      .modern-case .next-alarm { display:flex; justify-content:center; align-items:center; gap:8px; margin-top:8px; padding-top:8px; border-top:1px solid #ffffff30; color:#c6cdcf; font-family:inherit; font-size:11px; letter-spacing:.2px; }
+      .modern-case .next-alarm strong { color:#d7dfe2; background:linear-gradient(180deg,#f8fafb 0%,#c3ccd0 43%,#89959a 55%,#eef1f2 100%); background-clip:text; -webkit-background-clip:text; -webkit-text-fill-color:transparent; font-size:13px; font-weight:600; }
+      .modern-meters { display:flex; flex-wrap:wrap; justify-content:center; gap:5px 12px; margin-top:11px; padding:0 2px; }
+      .modern-meter { display:inline-flex; align-items:baseline; gap:4px; white-space:nowrap; }
+      .modern-meter small { color:#58656c; font-size:11px; font-weight:500; letter-spacing:.5px; }
+      .modern-meter strong { overflow:hidden; max-width:180px; color:#303a40; font-family:"Cascadia Code",Consolas,ui-monospace,monospace; font-size:11px; font-weight:500; text-overflow:ellipsis; white-space:nowrap; }
+      .modern-meter strong.snooze-value { color:#303a40; }
+      .modern-source { color:#303a40 !important; font-size:11px !important; }
+      .modern-actions { display:grid; grid-template-columns:1.5fr 1fr; gap:9px; margin-top:10px; }
+      .modern-actions button { min-height:45px; border:1px solid #9ea8ad; border-radius:10px; color:#2e383d; background:repeating-linear-gradient(176deg,#ffffff12 0 1px,transparent 1px 3px),linear-gradient(#f3f5f5 0%,#c6cdd0 55%,#e6e9ea 100%); box-shadow:0 4px 0 #899398,0 5px 8px #35404732,inset 0 1px #ffffff; cursor:pointer; font-weight:600; letter-spacing:.7px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; transition:filter .15s,transform .08s; }
+      .modern-actions button:active { transform:translateY(2px); box-shadow:0 2px 0 #899398,0 3px 5px #35404732,inset 0 1px #ffffff; }
+      .modern-actions button:hover { filter:brightness(1.04); }
+      .modern-actions span { font-size:13px; }
+      .modern-actions small { color:#5e6a70; font-size:11px; opacity:1; font-weight:500; letter-spacing:.2px; }
+      .modern-snooze { border-bottom:3px solid #b27b3d !important; }
+      .modern-snooze span { color:#805622; }
+      .modern-stop { border-bottom:3px solid #ad534b !important; }
+      .modern-stop span { color:#873e38; }
       .modern-case .warning { margin:12px 0 0; }
-      .modern-footer { text-align:center; margin-top:12px; font-size:8px; letter-spacing:1.5px; color:#4d5563; }
-      @media (max-width:400px){.modern-meters{grid-template-columns:repeat(2,1fr)}.modern-times{grid-template-columns:1fr}}
+      @media (max-width:400px){.modern-case{padding:11px}.modern-clock{padding:12px 10px 10px}.modern-meters{gap:5px 9px}.modern-meter{gap:3px}.modern-meter small,.modern-meter strong{font-size:11px}}
     `;
   }
 }
@@ -526,7 +509,7 @@ for (const entry of [
     type: "custom:wekker-card-modern",
     name: "Wekker-card (Sonos modern)",
     preview: true,
-    description: "Dezelfde Sonos-wekker in een design; wektijden direct in de kaart aanpasbaar.",
+    description: "Compacte aluminiumkleurige wekkerkaart met zwartglazen display en kleine statusregel.",
     documentationURL: "https://developers.home-assistant.io/docs/frontend/custom-ui/custom-card/",
   },
 ]) {
